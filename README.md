@@ -1,69 +1,24 @@
 # imanio-web
 
-The IMANIO website — a single static page, deployed by GitHub Pages from
-`main`. No build step, no dependencies: `index.html` plus `assets/`.
+The IMANIO website, deployed by GitHub Pages from `main` to
+<https://imanio-org.github.io/>. No build step, no dependencies: plain HTML plus `assets/`.
+A push to `main` is a publish — Pages rebuilds within a minute.
 
-Since the 2026-09-12 rebuild it is a **coming-soon page**: the product is not in either store
-yet, so the page's one job is to collect beta testers. Everything else on it —
-the screenshot rows, the content cards — exists to make that sign-up worth
-filling in.
+| Page | Purpose | Linked from |
+|---|---|---|
+| `index.html` | Landing page with the download section | — |
+| `datenschutz.html` | Privacy policy for app and site | App Store Connect + Play Console "Privacy policy URL" |
+| `support.html` | FAQ and contact | App Store Connect "Support URL" |
+| `konto-loeschen.html` | How to delete an account, what is deleted | Play Console Data safety "Delete account URL" |
+| `impressum.html` | Legal notice (§ 5 DDG) | every footer |
 
-## Editing
+The text pages share `assets/page.css`; `index.html` keeps its own inline styles.
+**The store listings point at these exact file names — do not rename them.**
 
-Open `index.html`. Pushing to `main` deploys.
+Since IM_063 (2026-12-07) the page is a launch page, not a beta sign-up page: the
+Web3Forms beta form is gone.
 
-## The beta sign-up form — READ THIS BEFORE LAUNCH
-
-The form in the `#beta` section is the point of the page. GitHub Pages serves
-static files and cannot send mail, so the submission goes to **Web3Forms**,
-which forwards it as an e-mail to `info@imanio-app.de`.
-
-**It is not live until the access key is filled in.** At the bottom of
-`index.html`:
-
-```js
-const WEB3FORMS_KEY = '';
-```
-
-Get a key at <https://web3forms.com>: enter `info@imanio-app.de`, and the key
-arrives in that inbox within a minute. Paste it between the quotes — that is
-the whole setup, there is no account and no dashboard to maintain. The key is
-designed to be public: it identifies the destination inbox, which is fixed at
-Web3Forms' end and cannot be pointed elsewhere by anyone reading the page
-source.
-
-**While the key is empty the form still works, but worse.** It falls back to
-opening the visitor's mail client with the whole message pre-filled, addressed
-to `info@imanio-app.de`. Nobody hits a dead end — but every visitor without a
-configured mail client (most people on a work laptop, many on desktop
-browsers) silently drops out, and you never learn they tried. Treat the empty
-key as a launch blocker, not as a working state.
-
-Spam is handled by a honeypot field (`botcheck`), hidden off-screen rather
-than with `display:none`, which some bots skip.
-
-## Before this is really finished
-
-Two things were deliberately **left blank rather than invented**, because
-getting them wrong is worse than leaving them:
-
-1. **The Impressum is incomplete.** It carries the company name and the support
-   address; the postal address, the represented person, the registering court
-   and the HRB number are missing. A German commercial site needs all of them
-   under § 5 DDG — an incomplete one is a real Abmahnung risk. The gap is
-   marked with a comment in `index.html`.
-2. **TikTok does not exist yet.** Instagram (`@imanio__app`) and YouTube
-   (`@AppImanio`) are linked since IM_052 (2026-11-22, handles from the owner);
-   TikTok stays a disabled "bald" chip — a guessed handle would send visitors to
-   someone else's account. When it exists, replace its `<span>` with an
-   `<a href="…">` and add it to `FollowView` (iOS `AppConfig`) and
-   `FollowScreen` (Android `AppConfig`).
-
-3. **The store badges link nowhere.** Same reason: the app is in closed testing
-   and has no public App Store or Play listing. See "Turning the store links
-   on" below — it is one line each.
-
-## Turning the store links on
+## THE LAUNCH SWITCH — store links
 
 At the bottom of `index.html`:
 
@@ -71,16 +26,32 @@ At the bottom of `index.html`:
 const STORE_URLS = { ios: '', android: '' };
 ```
 
-An empty string makes that badge show a short "bald" note and go nowhere. Put a
-real URL in and the badge becomes an ordinary link that opens in a new tab.
-Nothing else changes.
+Empty: the badge is a self-drawn button that shows a "bald" note, and both availability
+pills read "Erscheint in Kürze". Fill a URL in the moment that listing is live:
 
-**Do both halves at once.** When you set the URL, also swap the badge artwork
-for Apple's official "Download on the App Store" or Google's "Get it on Google
-Play" badge. Those badges are licensed for linking to a live product page —
-which is precisely what an empty string here says we do not have. Using them
-before the listing exists would be both off-guideline and untrue, which is why
-the current badges are drawn in the site's own style instead.
+```js
+const STORE_URLS = {
+  ios: 'https://apps.apple.com/de/app/imanio/id6781794866',
+  android: 'https://play.google.com/store/apps/details?id=de.imanio.app',
+};
+```
+
+That badge then becomes the **official** artwork from `assets/badges/` as a real link,
+and the pills read "Jetzt verfügbar". The official badges are licensed only for
+linking to a live listing, which is why the script shows them only when a URL is set.
+One store can go live before the other.
+
+## Owner gaps — left blank rather than invented
+
+1. **Impressum and privacy controller.** The postal address, the managing director,
+   the register court and HRB number, and a second fast contact channel (phone or form)
+   are missing. § 5 DDG and Art. 13 GDPR need them; an incomplete Impressum is a
+   classic Abmahnung target. Marked with `TODO (owner)` comments in `impressum.html`
+   and `datenschutz.html`.
+2. **TikTok does not exist yet.** It stays a disabled "bald" chip — a guessed handle
+   would send visitors to someone else's account. When it exists, replace its
+   `<span>` with an `<a href="…">` and add it to `FollowView` (iOS `AppConfig`) and
+   `FollowScreen` (Android `AppConfig`).
 
 ## Screenshots
 
