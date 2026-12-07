@@ -8,7 +8,7 @@
 # branch as well (declared that way in the dev shell's workspace.yaml).
 #
 # A push to main is a publish: GitHub Pages rebuilds
-# https://meritondz.github.io/imanio-web/ from this branch within a minute.
+# https://imanio-org.github.io/ from this branch within a minute.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -26,7 +26,7 @@ git pull --ff-only origin main
 git merge --no-ff "$BRANCH" -m "merge $BRANCH into main"
 git push origin main
 echo "✅ '$BRANCH' merged into main and pushed."
-echo "   GitHub Pages is rebuilding https://meritondz.github.io/imanio-web/"
+echo "   GitHub Pages is rebuilding https://imanio-org.github.io/"
 
 # The branch now lives on in main. This workflow merges directly instead of
 # going through PRs, so GitHub's "auto-delete head branch" never fires — clean

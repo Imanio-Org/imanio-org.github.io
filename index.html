@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMANIO — bald verfügbar. Jetzt Beta-Tester werden.</title>
-<meta name="description" content="IMANIO ist eine deutschsprachige Audio-App für islamische Hörbücher, Vorträge, den Quran und ein Magazin. Die App kommt bald — trag dich als Beta-Tester ein und höre als Erster rein.">
-<meta property="og:title" content="IMANIO — bald verfügbar. Jetzt Beta-Tester werden.">
-<meta property="og:description" content="Islamisches Wissen zum Hören: Hörbücher, Vorträge, der Quran und ein Magazin. Auf Deutsch, an einem Ort. Beta-Zugang sichern.">
+<title>IMANIO — Islamisches Wissen zum Hören. Kostenlos für iPhone und Android.</title>
+<meta name="description" content="IMANIO ist eine deutschsprachige Audio-App für islamische Hörbücher, Vorträge, den Quran und ein Magazin. Kostenlos, ohne Werbung, für iPhone, iPad, Apple Watch und Android.">
+<meta property="og:title" content="IMANIO — Islamisches Wissen zum Hören">
+<meta property="og:description" content="Islamisches Wissen zum Hören: Hörbücher, Vorträge, der Quran und ein Magazin. Auf Deutsch, an einem Ort. Kostenlos für iPhone und Android.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/logo.png">
 <meta name="theme-color" content="#042B1A">
@@ -117,32 +117,12 @@
   .devices-head{text-align:center; max-width:640px; margin:96px auto 0}
   .devices-head p{color:var(--dim)}
 
-  /* ── Beta form ────────────────────────────────────────────────────────── */
-  .beta-bg{background:radial-gradient(100% 120% at 50% 0%, #07422A 0%, #02140D 70%)}
-  .beta{max-width:620px; margin:0 auto; text-align:center}
-  .beta .sub{margin-left:auto; margin-right:auto}
-  form{margin-top:28px; text-align:left}
-  .field{margin-bottom:16px}
-  .field label{display:block; font-size:13px; font-weight:800; letter-spacing:.4px;
-               margin-bottom:7px; color:var(--text)}
-  .field input, .field select, .field textarea{
-    width:100%; padding:14px 16px; border-radius:14px; background:#03231605;
-    background-color:rgba(2,20,13,.55); border:1px solid var(--line); color:var(--text);
-    font:inherit; font-size:16px;   /* 16px keeps iOS Safari from zooming on focus */
-  }
-  .field textarea{resize:vertical; min-height:92px}
-  .field input:focus, .field select:focus, .field textarea:focus{
-    outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,169,81,.18)}
-  .field input::placeholder, .field textarea::placeholder{color:#6E8A7C}
-  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-  /* The honeypot: a real field, visually removed. Bots fill it, people cannot
-     see it. `display:none` is skipped by some bots, so it is moved off-screen. */
-  .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
-  form .btn-primary{width:100%; padding:16px}
-  .status{margin-top:14px; font-size:14px; font-weight:700; min-height:1.4em}
-  .status[data-kind="ok"]{color:var(--green)}
-  .status[data-kind="err"]{color:#FF9A8B}
-  .privacy{font-size:12.5px; color:var(--dim); margin-top:14px; line-height:1.5}
+  /* ── Download ─────────────────────────────────────────────────────────── */
+  .download-bg{background:radial-gradient(100% 120% at 50% 0%, #07422A 0%, #02140D 70%)}
+  .download{max-width:620px; margin:0 auto; text-align:center}
+  .download .sub{margin-left:auto; margin-right:auto}
+  .perks{list-style:none; padding:0; margin:22px 0 0; display:flex; gap:10px 22px;
+         flex-wrap:wrap; justify-content:center; color:var(--dim); font-size:14px; font-weight:700}
 
   /* ── Content cards ────────────────────────────────────────────────────── */
   .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
@@ -154,8 +134,8 @@
              border-radius:999px; padding:3px 9px; margin-bottom:10px}
 
   /* ── Store badges ─────────────────────────────────────────────────────── */
-  /* Buttons, not links: there is no listing yet, so there is no href to point
-     at. See README — turning one on is one line in STORE_URLS. */
+  /* Buttons until a listing is live, then the script swaps in the official
+     Apple / Google artwork as a real link. See STORE_URLS at the bottom. */
   .badges{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
   .badge{
     display:inline-flex; align-items:center; gap:10px; padding:10px 18px;
@@ -168,6 +148,9 @@
   .badge:focus-visible{outline:2px solid var(--gold-light); outline-offset:3px}
   .badge svg{width:24px; height:24px; flex:none; fill:currentColor}
   .badge b{display:block; font-size:15px; font-weight:800; line-height:1.15}
+  .badge.official{padding:0; border:0; background:none}
+  .badge.official img{display:block; height:54px; width:auto}
+  .badge.official.play img{height:76px; margin:-11px -9px}   /* Google's PNG carries its own margin */
   .badge small{display:block; font-size:10px; letter-spacing:.7px;
                text-transform:uppercase; color:var(--dim); font-weight:700}
 
@@ -194,6 +177,7 @@
 
   footer{padding:48px 0 64px; border-top:1px solid var(--line); color:var(--dim); font-size:14px}
   footer h3{color:var(--text); font-size:15px; margin:0 0 8px}
+  .legal{display:flex; gap:8px 20px; flex-wrap:wrap; margin-top:24px}
   .foot-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px}
 
   @media (max-width:880px){
@@ -210,9 +194,6 @@
        ornament is 24% of the viewport hanging off the side. Keep it inside. */
     .illu{inset:0; width:100%; height:100%}
   }
-  @media (max-width:520px){
-    .two{grid-template-columns:1fr}
-  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .toast{transition:none}
@@ -226,7 +207,7 @@
 <header>
   <div class="wrap head">
     <div class="brand"><img src="assets/logo.png" alt="">IMANIO</div>
-    <a class="btn btn-ghost" href="#beta">Beta-Zugang</a>
+    <a class="btn btn-ghost" href="#download">App laden</a>
   </div>
 </header>
 
@@ -235,18 +216,18 @@
   <!-- ── Hero ───────────────────────────────────────────────────────────── -->
   <div class="hero-bg"><section class="wrap hero">
     <div>
-      <span class="pill"><span class="dot"></span>Bald verfügbar</span>
+      <span class="pill"><span class="dot"></span><span data-availability>Erscheint in Kürze</span></span>
       <h1>Islamisches Wissen,<br><em>zum Hören.</em></h1>
       <p class="lead">
         Hörbücher, Vorträge, der Quran und ein Magazin — auf Deutsch, an einem Ort.
         Für den Weg zur Arbeit, für den Abend, für die Kinder.
-        Die App ist fertig gebaut und geht gerade in die geschlossene Testphase.
+        Für iPhone, iPad, Apple Watch und Android.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href="#beta">Beta-Tester werden</a>
+        <a class="btn btn-primary" href="#download">Kostenlos laden</a>
         <a class="btn btn-ghost" href="#app">Blick in die App</a>
       </div>
-      <p class="note">Kostenlos · Begrenzte Plätze · Keine Weitergabe deiner Daten</p>
+      <p class="note">Kostenlos · Ohne Werbung · Ohne Anmeldepflicht</p>
     </div>
 
     <div class="media lg">
@@ -417,59 +398,16 @@
     </div>
   </section>
 
-  <!-- ── Beta sign-up ───────────────────────────────────────────────────── -->
-  <div class="beta-bg"><section class="section" id="beta" style="border-top:0">
-    <div class="wrap beta">
-      <span class="pill"><span class="dot"></span>Geschlossene Testphase</span>
-      <h2>Werde Beta-Tester</h2>
+  <!-- ── Download ───────────────────────────────────────────────────────── -->
+  <div class="download-bg"><section class="section" id="download" style="border-top:0">
+    <div class="wrap download">
+      <span class="pill"><span class="dot"></span><span data-availability>Erscheint in Kürze</span></span>
+      <h2>Hol dir IMANIO</h2>
       <p class="sub">
-        Die App geht zuerst an eine kleine Runde. Trag dich ein, und wir melden uns
-        mit deinem Zugang — über TestFlight auf dem iPhone, über die interne
-        Testgruppe auf Android.
+        Kostenlos im App Store und bei Google Play. Einfach installieren und
+        loshören — als Gast oder mit Konto, damit dein Fortschritt auf allen
+        Geräten mitgeht.
       </p>
-
-      <form id="beta-form" novalidate>
-        <div class="two">
-          <div class="field">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name"
-                   placeholder="Wie sollen wir dich ansprechen?" required>
-          </div>
-          <div class="field">
-            <label for="f-email">E-Mail</label>
-            <input id="f-email" name="email" type="email" autocomplete="email"
-                   placeholder="du@beispiel.de" required>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="f-device">Gerät</label>
-          <select id="f-device" name="device" required>
-            <option value="iPhone / iPad (TestFlight)">iPhone oder iPad</option>
-            <option value="Android">Android</option>
-            <option value="Beides">Beides</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="f-message">Nachricht <span style="font-weight:600;color:var(--dim)">(optional)</span></label>
-          <textarea id="f-message" name="message"
-                    placeholder="Was interessiert dich am meisten? Worauf sollen wir besonders achten?"></textarea>
-        </div>
-
-        <!-- Honeypot: only a bot fills this in. -->
-        <div class="hp" aria-hidden="true">
-          <label for="f-botcheck">Bitte leer lassen</label>
-          <input id="f-botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off">
-        </div>
-
-        <button class="btn btn-primary" type="submit" id="beta-submit">Beta-Zugang anfragen</button>
-        <p class="status" id="beta-status" role="status" aria-live="polite"></p>
-        <p class="privacy">
-          Wir nutzen deine Angaben ausschließlich, um dir den Beta-Zugang zu schicken,
-          und geben sie nicht weiter. Fragen? <a href="mailto:info@imanio-app.de">info@imanio-app.de</a>
-        </p>
-      </form>
 
       <div class="badges" style="justify-content:center">
         <button type="button" class="badge" data-store="ios">
@@ -481,6 +419,10 @@
           <span><small>Bald bei</small><b>Google Play</b></span>
         </button>
       </div>
+
+      <ul class="perks">
+        <li>Kostenlos</li><li>Ohne Werbung</li><li>Offline hören</li><li>CarPlay &amp; Android Auto</li>
+      </ul>
     </div>
   </section></div>
 
@@ -516,9 +458,9 @@
           <p>Heruntergeladene Titel laufen im Flugzeug, in der Bahn und im Funkloch.</p>
         </div>
         <div class="card">
-          <span class="tag">Noor</span>
+          <span class="tag">Ziele</span>
           <h3>Dranbleiben</h3>
-          <p>Hörzeit, Streaks und Abzeichen — kleine Anker für eine tägliche Gewohnheit.</p>
+          <p>Tages- und Wochenziele und deine Hörstatistik — kleine Anker für eine tägliche Gewohnheit.</p>
         </div>
       </div>
     </div>
@@ -542,32 +484,31 @@
 <footer class="section">
   <div class="wrap foot-grid">
     <div>
-      <h3>Impressum</h3>
-      <p>
-        Imanio UG (haftungsbeschränkt)<br>
-        <!--
-          TODO (Inhaber): Anschrift, vertretungsberechtigte Person, Registergericht
-          und HRB-Nummer ergänzen. Ohne diese Angaben ist das Impressum nach § 5 DDG
-          unvollständig. Bewusst leer gelassen statt erfunden.
-        -->
-        <a href="mailto:support@imanio.de">support@imanio.de</a>
-      </p>
+      <h3>IMANIO</h3>
+      <p>Islamisches Wissen zum Hören — Hörbücher, Vorträge, der Quran und ein Magazin.</p>
     </div>
     <div>
-      <h3>Datenschutz</h3>
-      <p>Die vollständige Datenschutzerklärung findest du in der App unter
-         Profil → Einstellungen → Datenschutz.</p>
+      <h3>Hilfe</h3>
+      <p>
+        <a href="support.html">Hilfe &amp; Kontakt</a><br>
+        <a href="konto-loeschen.html">Konto löschen</a><br>
+        Support: <a href="mailto:support@imanio.de">support@imanio.de</a>
+      </p>
     </div>
     <div>
       <h3>Kontakt</h3>
       <p>
-        Beta und Allgemeines: <a href="mailto:info@imanio-app.de">info@imanio-app.de</a><br>
-        Support: <a href="mailto:support@imanio.de">support@imanio.de</a><br>
-        Instagram: <a href="https://www.instagram.com/imanio__app/" rel="noopener" target="_blank">@imanio__app</a>
+        Allgemeines: <a href="mailto:info@imanio-app.de">info@imanio-app.de</a><br>
+        Instagram: <a href="https://www.instagram.com/imanio__app/" rel="noopener" target="_blank">@imanio__app</a><br>
+        YouTube: <a href="https://www.youtube.com/@AppImanio" rel="noopener" target="_blank">@AppImanio</a>
       </p>
     </div>
   </div>
-  <div class="wrap" style="margin-top:28px">© <span id="y"></span> Imanio UG (haftungsbeschränkt)</div>
+  <div class="wrap legal">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <span>© <span id="y"></span> Imanio UG (haftungsbeschränkt)</span>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -576,142 +517,31 @@
 document.getElementById('y').textContent = new Date().getFullYear();
 
 /* ────────────────────────────────────────────────────────────────────────────
-   Beta sign-ups → info@imanio-app.de
+   Store links — THE LAUNCH SWITCH.
 
-   GitHub Pages serves static files and cannot send mail, so the form hands the
-   submission to Web3Forms, which delivers it as an e-mail. The access key is
-   meant to be public — it only identifies the destination inbox, which is
-   fixed at Web3Forms' end and cannot be redirected from here.
+   Fill a URL in the moment that listing is live. That badge then turns into
+   the official Apple / Google artwork (assets/badges/) as a real link, and the
+   "Erscheint in Kürze" pills read "Jetzt verfügbar". Those badges are licensed
+   only for linking to a live product page, which is why they appear only here.
 
-   Get one in about a minute: https://web3forms.com → enter info@imanio-app.de
-   → the key arrives by mail → paste it below. Until then the form falls back to
-   opening the visitor's mail client with everything pre-filled, so the page is
-   never a dead end — but that fallback loses everyone without a configured mail
-   client, which is why the key should be filled in before this goes live.
-   ──────────────────────────────────────────────────────────────────────────── */
-const WEB3FORMS_KEY = '';
-const BETA_INBOX = 'info@imanio-app.de';
+   At launch:
+     ios:     'https://apps.apple.com/de/app/imanio/id6781794866'
+     android: 'https://play.google.com/store/apps/details?id=de.imanio.app'
 
-const form = document.getElementById('beta-form');
-const statusEl = document.getElementById('beta-status');
-const submitBtn = document.getElementById('beta-submit');
-
-/* `form.elements`, not `form` itself: HTMLFormElement has its own `name`
-   property, so `form.name` is the form's name attribute rather than the input
-   called "name". Going through `elements` has no such collisions. */
-const fields = form.elements;
-
-function setStatus(message, kind) {
-  statusEl.textContent = message;
-  statusEl.dataset.kind = kind || '';
-}
-
-/* Split from the navigation below on purpose: a mailto: is not a network
-   request, so a browser test cannot observe one. Building the URL in its own
-   function makes the address, subject and body checkable without navigating. */
-function betaMailtoHref(data) {
-  const body = [
-    'Name: ' + data.name,
-    'E-Mail: ' + data.email,
-    'Gerät: ' + data.device,
-    '',
-    'Nachricht:',
-    data.message || '—',
-  ].join('\n');
-  return 'mailto:' + BETA_INBOX
-    + '?subject=' + encodeURIComponent('Beta-Zugang IMANIO — ' + data.name)
-    + '&body=' + encodeURIComponent(body);
-}
-
-/* No mail service configured: hand the whole thing to the visitor's mail app.
-   Everything is already written, they only press send. */
-function mailtoFallback(data) {
-  window.location.href = betaMailtoHref(data);
-  setStatus('Dein E-Mail-Programm öffnet sich — bitte die Mail noch abschicken.', 'ok');
-}
-
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  // A bot filled the hidden field: pretend it worked, send nothing.
-  if (fields.botcheck.value) {
-    setStatus('Danke! Wir melden uns.', 'ok');
-    return;
-  }
-
-  // `novalidate` is on the form so this message appears in the page's own
-  // voice rather than as three separate browser bubbles.
-  if (!form.reportValidity()) {
-    setStatus('Bitte Name und eine gültige E-Mail-Adresse angeben.', 'err');
-    return;
-  }
-
-  const data = {
-    name: fields.name.value.trim(),
-    email: fields.email.value.trim(),
-    device: fields.device.value,
-    message: fields.message.value.trim(),
-  };
-
-  if (!WEB3FORMS_KEY) {
-    mailtoFallback(data);
-    return;
-  }
-
-  submitBtn.disabled = true;
-  setStatus('Wird gesendet…', '');
-
-  try {
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: 'Neuer Beta-Tester: ' + data.name,
-        from_name: 'IMANIO Webseite',
-        replyto: data.email,
-        name: data.name,
-        email: data.email,
-        'Gerät': data.device,
-        message: data.message || '(keine Nachricht)',
-      }),
-    });
-    const result = await response.json().catch(() => ({}));
-
-    if (response.ok && result.success !== false) {
-      form.reset();
-      setStatus('Danke! Du stehst auf der Liste — wir melden uns per E-Mail.', 'ok');
-    } else {
-      throw new Error(result.message || 'HTTP ' + response.status);
-    }
-  } catch (error) {
-    // Never swallow it: say what happened and give the direct address, so a
-    // failed request still ends in a reachable inbox.
-    console.error('Beta sign-up failed:', error);
-    setStatus('Das hat leider nicht geklappt. Schreib uns direkt an ' + BETA_INBOX + '.', 'err');
-  } finally {
-    submitBtn.disabled = false;
-  }
-});
-
-/* ────────────────────────────────────────────────────────────────────────────
-   Store links.
-
-   Fill one in when that listing is actually live, and swap the badge artwork
-   for the official Apple / Google badge at the same time — those badges are
-   licensed for linking to a real product page, which is exactly what an empty
-   string here means we do not have yet.
-
-   Empty string  -> the badge shows the "bald" note and navigates nowhere.
-   A URL         -> that badge becomes a real link, opened in a new tab.
+   Empty string -> the badge shows the "bald" note and navigates nowhere.
    ──────────────────────────────────────────────────────────────────────────── */
 const STORE_URLS = { ios: '', android: '' };
+
+const OFFICIAL_BADGE = {
+  ios: { src: 'assets/badges/app-store-de.svg', alt: 'Laden im App Store', kind: 'apple' },
+  android: { src: 'assets/badges/google-play-de.png', alt: 'Jetzt bei Google Play', kind: 'play' },
+};
 
 // Full sentences rather than a shared prefix — German takes "im App Store"
 // but "bei Google Play", and gluing one preposition onto both reads wrong.
 const SOON = {
-  ios: 'Bald im App Store — trag dich oben für die Beta ein.',
-  android: 'Bald bei Google Play — trag dich oben für die Beta ein.',
+  ios: 'Bald im App Store — wir sind gerade in der letzten Prüfung.',
+  android: 'Bald bei Google Play — wir sind gerade in der letzten Prüfung.',
 };
 
 const toast = document.getElementById('toast');
@@ -725,15 +555,27 @@ function say(message) {
 }
 
 for (const badge of document.querySelectorAll('.badge')) {
-  badge.addEventListener('click', () => {
-    const store = badge.dataset.store;
-    const url = STORE_URLS[store];
-    if (url) {
-      window.open(url, '_blank', 'noopener');
-      return;
-    }
-    say(SOON[store]);
-  });
+  const store = badge.dataset.store;
+  const url = STORE_URLS[store];
+  if (url) {
+    const official = OFFICIAL_BADGE[store];
+    const link = document.createElement('a');
+    link.className = 'badge official ' + official.kind;
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const img = document.createElement('img');
+    img.src = official.src;
+    img.alt = official.alt;
+    link.append(img);
+    badge.replaceWith(link);
+    continue;
+  }
+  badge.addEventListener('click', () => say(SOON[store]));
+}
+
+if (STORE_URLS.ios || STORE_URLS.android) {
+  for (const el of document.querySelectorAll('[data-availability]')) el.textContent = 'Jetzt verfügbar';
 }
 </script>
 </body>
