@@ -43,11 +43,10 @@ One store can go live before the other.
 
 ## Owner gaps — left blank rather than invented
 
-1. **Impressum and privacy controller.** IMANIO is a private project, not a company
-   (owner, 2026-12-07) — never write "UG" or any company form. The operator's full name,
-   postal address and a second fast contact channel (phone or form) are missing. § 5 DDG and Art. 13 GDPR need them; an incomplete Impressum is a
-   classic Abmahnung target. Marked with `TODO (owner)` comments in `impressum.html`
-   and `datenschutz.html`.
+1. **Impressum and privacy controller.** Filled in 2026-12-08 with the operator's name,
+   postal address and phone, given by the owner for publication. IMANIO is a private
+   project, not a company — never write "UG" or any company form. Keep `impressum.html`
+   and `datenschutz.html` identical when the address changes.
 2. **TikTok does not exist yet.** It stays a disabled "bald" chip — a guessed handle
    would send visitors to someone else's account. When it exists, replace its
    `<span>` with an `<a href="…">` and add it to `FollowView` (iOS `AppConfig`) and
